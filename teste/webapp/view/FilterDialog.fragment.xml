@@ -1,0 +1,66 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form">
+    
+    <Dialog
+        id="filterDialog"
+        title="Filtros Avançados de Tarefas"
+        contentWidth="400px"
+        resizable="false"
+        draggable="true">
+        
+        <content>
+            <f:SimpleForm
+                layout="ResponsiveGridLayout"
+                editable="true"
+                labelSpanL="12"
+                labelSpanM="12"
+                emptySpanL="0"
+                emptySpanM="0"
+                columnsL="1"
+                columnsM="1"
+                class="sapUiSmallMargin">
+                
+                <f:content>
+                    <Label text="Filtrar por Status" design="Bold"/>
+                    <SegmentedButton id="filtroStatus" selectedKey="All" width="100%">
+                        <items>
+                            <SegmentedButtonItem text="Todas" key="All" icon="sap-icon://list"/>
+                            <SegmentedButtonItem text="Pendentes" key="Pending" icon="sap-icon://pending"/>
+                            <SegmentedButtonItem text="Concluídas" key="Completed" icon="sap-icon://accept"/>
+                        </items>
+                    </SegmentedButton>
+                    
+                    <core:Title text=" "/>
+                    
+                    <Label text="Filtrar por Prioridade" design="Bold"/>
+                    <Select id="filtroPrioridade" selectedKey="All" width="100%" forceSelection="false">
+                        <items>
+                            <core:Item text="Todas as Prioridades" key="All"/>
+                            <core:Item text="Baixa" key="Baixa"/>
+                            <core:Item text="Média" key="Media"/>
+                            <core:Item text="Alta" key="Alta"/>
+                            <core:Item text="Crítica" key="Critica"/>
+                        </items>
+                    </Select>
+                </f:content>
+            </f:SimpleForm>
+        </content>
+        
+        <beginButton>
+            <Button 
+                text="Aplicar Filtros" 
+                press="onAplicarFiltros" 
+                type="Emphasized"
+                icon="sap-icon://filter"/>
+        </beginButton>
+        <endButton>
+            <Button 
+                text="Limpar" 
+                press="onLimparFiltros" 
+                type="Transparent"
+                icon="sap-icon://clear-filter"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

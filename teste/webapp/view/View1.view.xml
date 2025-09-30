@@ -1,0 +1,290 @@
+<mvc:View controllerName="teste.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core">
+    
+    <Page id="paginaPrincipal" title="Minhas tarefas" showHeader="false">
+        <content>
+
+            <!-- Cabeçalho -->
+            <HBox id="cabecalhoGestao" alignItems="Center" justifyContent="SpaceBetween" class="cabecalho-gestao">
+                <HBox alignItems="Center"> 
+                    <core:Icon src="sap-icon://home" size="3rem" color="#0079C6" class="sapUiTinyMarginEnd"/>
+                    <VBox>
+                        <Title text="Gestão de Tarefas" level="H2"/>
+                        <Text text="Monitore, organize e execute suas atividades com eficiência máxima" class="sapUiTinyMarginBottom" style="color: #6A6D70;"/>
+                    </VBox>
+                </HBox>
+                <VBox alignItems="End">
+                    <Text text="Última atualização" class="sapUiTinyMarginBottom" style="font-size: 0.8rem; color: #6A6D70;"/>
+                    <Text text="{tasks>/dataAtualizacao}" class="sapUiTinyMarginBottom" style="font-weight: bold;"/>
+                </VBox>
+            </HBox>
+
+            <!-- KPI Tiles -->
+            <layout:Grid id="gridKpiTiles" containerQuery="true" defaultSpan="L4 M6 S12" hSpacing="1" vSpacing="1" class="grid-kpis">
+                <layout:content>
+                    <VBox class="kpi-tile-container">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center" class="kpi-header kpi-header-atrasado">
+                            <HBox alignItems="Center">
+                                <core:Icon src="sap-icon://alert" color="white" class="sapUiTinyMarginEnd"/>
+                                <Title text="Tarefas Atrasadas" level="H4" class="kpi-title-light" />
+                            </HBox>
+                            <core:Icon src="sap-icon://line-chart" color="white"/>
+                        </HBox>
+                        <VBox class="kpi-content">
+                            <Text text="{tasks>/kpiTiles/overdue/count}" class="kpi-number kpi-number-red"/>
+                            <Text text="Requer atenção imediata" class="kpi-info-text"/>
+                            <VBox class="kpi-diff-container">
+                                <Text text="{tasks>/kpiTiles/overdue/diff}" class="kpi-diff-percentage kpi-diff-red"/>
+                                <Text text="vs. semana anterior" class="kpi-diff-text"/>
+                            </VBox>
+                        </VBox>
+                    </VBox>
+
+                    <VBox class="kpi-tile-container">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center" class="kpi-header kpi-header-hoje">
+                            <HBox alignItems="Center">
+                                <core:Icon src="sap-icon://calendar" color="white" class="sapUiTinyMarginEnd"/>
+                                <Title text="Tarefas para Hoje" level="H4" class="kpi-title-light" />
+                            </HBox>
+                            <core:Icon src="sap-icon://resize-horizontal" color="white"/>
+                        </HBox>
+                        <VBox class="kpi-content">
+                            <Text text="{tasks>/kpiTiles/today/count}" class="kpi-number kpi-number-blue"/>
+                            <Text text="Foco do dia" class="kpi-info-text"/>
+                            <VBox class="kpi-diff-container">
+                                <Text text="{tasks>/kpiTiles/today/diff}" class="kpi-diff-percentage" style="color: #6A6D70;"/>
+                                <Text text="vs. ontem" class="kpi-diff-text"/>
+                            </VBox>
+                        </VBox>
+                    </VBox>
+
+                    <VBox class="kpi-tile-container">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center" class="kpi-header kpi-header-amanha">
+                            <HBox alignItems="Center">
+                                <core:Icon src="sap-icon://to-be-revised" color="white" class="sapUiTinyMarginEnd"/>
+                                <Title text="Tarefas para Amanhã" level="H4" class="kpi-title-light" />
+                            </HBox>
+                            <core:Icon src="sap-icon://line-chart-and-time" color="white"/>
+                        </HBox>
+                        <VBox class="kpi-content">
+                            <Text text="{tasks>/kpiTiles/tomorrow/count}" class="kpi-number kpi-number-green"/>
+                            <Text text="Planejamento futuro" class="kpi-info-text"/>
+                            <VBox class="kpi-diff-container">
+                                <Text text="{tasks>/kpiTiles/tomorrow/diff}" class="kpi-diff-percentage kpi-diff-green"/>
+                                <Text text="vs. amanhã anterior" class="kpi-diff-text"/>
+                            </VBox>
+                        </VBox>
+                    </VBox>
+                </layout:content>
+            </layout:Grid>
+
+            <!-- Formulário de criação -->
+            <Panel id="painelCriacaoTarefa" class="painelCriacao" backgroundDesign="Solid">
+                <content>
+                    <HBox alignItems="Start" class="cabecalho-tarefa">
+                        <VBox class="icone-circulo">
+                            <core:Icon src="sap-icon://add" size="1.2rem" color="white"/>
+                        </VBox>
+                        <VBox class="sapUiTinyMarginBegin">
+                            <Title text="Criar Nova Tarefa" level="H3"/>
+                            <Text text="Adicione uma nova atividade ao seu workflow" style="color: #6A6D70;"/>
+                        </VBox>
+                    </HBox>
+
+                    <VBox class="formularioCriacao">
+                        <layout:Grid containerQuery="true" defaultSpan="L12 M12 S12" hSpacing="1" vSpacing="1" class="sapUiTinyMarginTop">
+                            <layout:content>
+                                <VBox layoutData="{'span': 'L6 M12 S12'}">
+                                    <Label text="Descrição da Tarefa" required="true" labelFor="inputDescricao"/>
+                                    <Input
+                                        id="inputDescricao"
+                                        placeholder="Ex: Preparar relatório de vendas mensal"
+                                        maxLength="200"
+                                        liveChange=".onDescricaoLiveChange"
+                                        required="true"
+                                        showValueHelp="false"
+                                        ariaLabelledBy="textoAjudaDescricao"/>
+                                    <Text id="textoAjudaDescricao" text="Seja específico e claro na descrição" class="sapUiTinyMarginTop" style="font-size: 0.75rem; color: #6A6D70;"/>
+                                </VBox>
+
+                                <VBox layoutData="{'span': 'L3 M6 S12'}">
+                                    <Label text="Prioridade" required="true" labelFor="selectPrioridade"/>
+                                    <Select id="selectPrioridade" selectedKey="Media" width="100%">
+                                        <core:Item text="Baixa" key="Baixa"/>
+                                        <core:Item text="Média" key="Media"/>
+                                        <core:Item text="Alta" key="Alta"/>
+                                        <core:Item text="Crítica" key="Critica"/>
+                                    </Select>
+                                </VBox>
+
+                                <VBox layoutData="{'span': 'L3 M6 S12'}">
+                                    <Label text="Data de Entrega" required="true" labelFor="inputDataEntrega"/>
+                                    <DatePicker
+                                        id="inputDataEntrega"
+                                        placeholder="Selecione a data"
+                                        displayFormat="dd/MM/yyyy"
+                                        valueFormat="yyyy-MM-dd"
+                                        width="100%"
+                                        required="true"
+                                        change=".onDataChange"/>
+                                </VBox>
+                            </layout:content>
+                        </layout:Grid>
+
+                        <HBox justifyContent="End" class="botoes-acao">
+                            <Text text="* Campos obrigatórios" class="sapUiTinyMarginEnd" style="font-size: 0.75rem; color: #6A6D70;"/>
+                            <Button id="botaoLimpar" text="Limpar" press=".onLimparFormulario" type="Default" class="sapUiTinyMarginEnd"/>
+                            <Button id="botaoAdicionar"
+                                text="Criar Tarefa"
+                                press=".onAdicionarTarefa"
+                                type="Emphasized"
+                                icon="sap-icon://add"/>
+                        </HBox>
+                    </VBox>
+                </content>
+            </Panel>
+
+            <Panel id="painelBuscaFiltro" class="painel-busca-filtro" backgroundDesign="Solid">
+                <content>
+                    <HBox alignItems="Center" justifyContent="SpaceBetween" wrap="Wrap">
+                        
+                        <Input 
+                            id="inputBusca"
+                            placeholder="Buscar tarefas..."
+                            liveChange=".onBuscarTarefas"
+                            showValueHelp="true"
+                            valueHelpIcon="sap-icon://search"
+                            width="14rem"
+                            class="input-busca-personalizado"/>
+
+                        <HBox alignItems="Center" class="kpi-filtros">
+                            <HBox alignItems="Center" class="kpi-badge-container">
+                                <Text text="Pendentes" class="kpi-badge-text"/>
+                                <Text text="{tasks>/kpis/pendingCount}" class="kpi-badge kpi-badge-pending"/>
+                            </HBox>
+                            <HBox alignItems="Center" class="kpi-badge-container sapUiSmallMarginBegin">
+                                <Text text="Atrasadas" class="kpi-badge-text"/>
+                                <Text text="{tasks>/kpis/overdueCount}" class="kpi-badge kpi-badge-overdue"/>
+                            </HBox>
+                            <HBox alignItems="Center" class="kpi-badge-container sapUiSmallMarginBegin">
+                                <Text text="Concluídas" class="kpi-badge-text"/>
+                                <Text text="{tasks>/kpis/completedCount}" class="kpi-badge kpi-badge-completed"/>
+                            </HBox>
+                            
+                            <Button id="botaoFiltros" icon="sap-icon://filter" text="Filtros" type="Default" press=".onFiltroPressionado" class="sapUiSmallMarginBegin custom-filter-button"/>
+                        </HBox>
+                    </HBox>
+                </content>
+            </Panel>
+            
+            <Text text="Mostrando {tasks>/kpis/totalCount} de {tasks>/kpis/totalTasks} tarefas" class="texto-contagem" visible="{= ${tasks>/kpis/totalTasks} > 0 }"/>
+
+            <Table
+                id="tabelaTarefas"
+                items="{path: 'tasks>/tasks', sorter: {path: 'deliveryDate', descending: false}}"
+                noDataText="Nenhuma tarefa encontrada. Crie sua primeira tarefa!"
+                mode="None"
+                class="tabela-tarefas"
+                backgroundDesign="Solid">
+                
+                <headerToolbar>
+                    <Toolbar class="tabela-header-toolbar">
+                        <Title text="Minhas Tarefas ({tasks>/kpis/totalTasks})" level="H3"/>
+                        <ToolbarSpacer/>
+                        <HBox alignItems="Center">
+                            <Text 
+                                text="{tasks>/kpis/pendingCount} pendentes"
+                                class="tabela-kpi-badge tabela-kpi-pending"/>
+                            <Text 
+                                text="{tasks>/kpis/completedCount} concluídas" 
+                                class="tabela-kpi-badge tabela-kpi-completed sapUiTinyMarginBegin"/>
+                        </HBox>
+                    </Toolbar>
+                </headerToolbar>
+
+                <columns>
+                    <Column width="50%" minScreenWidth="Small" popinDisplay="Inline">
+                        <Text text="Descrição da Tarefa"/>
+                    </Column>
+                    <Column width="15%" minScreenWidth="Small" demandPopin="true" popinDisplay="Inline" hAlign="Center">
+                        <Text text="Prioridade"/>
+                    </Column>
+                    <Column width="15%" minScreenWidth="Medium" demandPopin="true" popinDisplay="Inline" hAlign="Center">
+                        <Text text="Data de Entrega"/>
+                    </Column>
+                    <Column width="10%" minScreenWidth="Medium" demandPopin="true" popinDisplay="Inline" hAlign="Center">
+                        <Text text="Status"/>
+                    </Column>
+                    <Column width="10%" hAlign="Center">
+                        <Text text="Ações"/>
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem vAlign="Middle" type="Active" press=".onEditarTarefa">
+                        <cells>
+                            <VBox>
+                                <HBox alignItems="Center">
+                                    <core:Icon 
+                                        src="{= ${tasks>completed} ? 'sap-icon://circle-task-2' : 'sap-icon://task'}" 
+                                        color="{= ${tasks>completed} ? '#388a1c' : 
+                                                (${tasks>overdue} ? '#e30000' : '#0079C6')}"
+                                        class="sapUiTinyMarginEnd"
+                                        size="1rem"/>
+                                    <Text 
+                                        text="{tasks>description}" 
+                                        class="descricao-tarefa {= ${tasks>completed} ? 'text-strikethrough' : ''}"/>
+                                </HBox>
+                                <Text 
+                                    text="Criada em {tasks>creationDate}" 
+                                    class="info-criacao {= ${tasks>completed} ? 'text-strikethrough' : ''}"/>
+                                <HBox visible="{= ${tasks>overdue} &amp;&amp; !${tasks>completed}}" class="sapUiTinyMarginTop">
+                                    <core:Icon src="sap-icon://alert" color="#e30000" size="0.8rem" class="sapUiTinyMarginEnd"/>
+                                    <Text text="Atrasada" class="atrasado-label"/>
+                                    <Text text="Vencida em {tasks>deliveryDate}" class="atrasado-data sapUiTinyMarginBegin"/>
+                                </HBox>
+                            </VBox>
+                            
+                            <ObjectStatus
+                                text="{tasks>priority}"
+                                state="{path: 'tasks>priority', formatter: '.formatter.priorityState'}"
+                                inverted="true"
+                                class="prioridade-tag" />
+
+                            <VBox hAlign="Center">
+                                <Text text="{tasks>deliveryDate}" class="data-entrega-principal"/>
+                                <Text text="{tasks>deliveryText}" class="data-entrega-secundaria"/>
+                            </VBox>
+
+                            <ObjectStatus
+                                text="{= ${tasks>completed} ? 'Concluída' : 'Pendente'}"
+                                state="{= ${tasks>completed} ? 'Success' : 'Warning'}"
+                                inverted="true"
+                                class="status-tag"/>
+
+                            <HBox justifyContent="Center" alignItems="Center">
+                                <core:Icon
+                                    src="{= ${tasks>completed} ? 'sap-icon://undo' : 'sap-icon://accept'}"
+                                    press=".onToggleCompleted"
+                                    color="{= ${tasks>completed} ? '#6A6D70' : '#388a1c'}"
+                                    class="acao-icon"
+                                    tooltip="{= ${tasks>completed} ? 'Marcar como Pendente' : 'Marcar como Concluída'}"/>
+                                <core:Icon
+                                    src="sap-icon://delete"
+                                    press=".onExcluirTarefa"
+                                    color="#e30000"
+                                    class="acao-icon sapUiTinyMarginBegin"
+                                    tooltip="Excluir Tarefa"/>
+                            </HBox>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+
+        </content>
+    </Page>
+
+</mvc:View>
